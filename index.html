@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy · FocusFeed</title>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <style>
+        :root {
+            --paper:     #f4efe3;
+            --paper-2:   #ece5d4;
+            --ink:       #1a1612;
+            --ink-soft:  #4a4238;
+            --ink-dim:   #8a7e6b;
+            --ochre:     #b5642d;
+            --forest:    #3b5943;
+            --rule:      #d4cab4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { background: var(--paper); }
+        body {
+            font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 380;
+            color: var(--ink);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.65;
+            padding: 0;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* paper grain */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(90,70,40,0.035) 1px, transparent 1px),
+                radial-gradient(rgba(90,70,40,0.025) 1px, transparent 1px);
+            background-size: 3px 3px, 5px 5px;
+            background-position: 0 0, 1px 2px;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 60px 40px 100px;
+        }
+
+        /* ------ MASTHEAD ------ */
+        .masthead {
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .masthead-brand {
+            font-family: 'Fraunces', serif;
+            font-variation-settings: 'opsz' 72, 'SOFT' 50, 'wght' 360;
+            font-style: italic;
+            font-size: 22px;
+            letter-spacing: -0.005em;
+            color: var(--ink);
+        }
+        .masthead-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+        }
+
+        /* ------ HEADINGS ------ */
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ochre);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--ochre);
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 340;
+            font-style: italic;
+            font-size: clamp(44px, 6vw, 72px);
+            line-height: 0.95;
+            letter-spacing: -0.025em;
+            margin-bottom: 20px;
+            color: var(--ink);
+            font-weight: normal;
+        }
+
+        .last-updated {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--ink-dim);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-variation-settings: 'opsz' 48, 'SOFT' 50, 'wght' 420;
+            font-style: italic;
+            font-size: 28px;
+            line-height: 1.15;
+            color: var(--ink);
+            margin: 56px 0 18px;
+            padding-top: 36px;
+            border-top: 1px solid var(--rule);
+            font-weight: normal;
+            letter-spacing: -0.01em;
+        }
+        h2:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+
+        h3 {
+            font-family: 'Figtree', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin: 28px 0 10px;
+        }
+
+        /* ------ PARAGRAPHS / LISTS ------ */
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            margin-bottom: 16px;
+        }
+
+        ul, ol {
+            list-style: none;
+            margin-bottom: 18px;
+            padding-left: 0;
+        }
+        li {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            padding-left: 22px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--ochre);
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+        }
+        ol {
+            counter-reset: item;
+        }
+        ol li::before {
+            counter-increment: item;
+            content: counter(item, lower-roman) '.';
+            position: absolute;
+            left: 0;
+            color: var(--ochre);
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 13px;
+            top: 2px;
+        }
+
+        strong {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        a {
+            color: var(--ochre);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre);
+            padding-bottom: 1px;
+            transition: all 0.15s;
+        }
+        a:hover { color: var(--ink); border-color: var(--ink); }
+
+        /* ------ CALLOUTS ------ */
+        .highlight {
+            background: var(--paper-2);
+            border: 1px solid var(--rule);
+            border-left: 3px solid var(--ochre);
+            padding: 20px 22px;
+            margin: 28px 0;
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 15.5px;
+            line-height: 1.55;
+            color: var(--ink-soft);
+        }
+        .highlight strong {
+            font-style: normal;
+            font-family: 'Figtree', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ochre);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            background: var(--paper-2);
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            padding: 28px 30px;
+            margin: 40px 0;
+        }
+        .contact-info h2 {
+            margin: 0 0 14px;
+            padding: 0;
+            border: none;
+            font-size: 22px;
+        }
+        .contact-info p { margin-bottom: 14px; }
+        .contact-info li { padding-left: 22px; }
+
+        /* ------ BACK LINK ------ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 48px;
+            padding: 14px 24px;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'Figtree', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .back-link:hover {
+            background: var(--forest);
+            color: var(--paper);
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        /* ------ FOOTER ------ */
+        .footer {
+            margin-top: 72px;
+            padding-top: 24px;
+            border-top: 1px solid var(--rule);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+        .footer em {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 12px;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 40px 22px 80px; }
+            .masthead { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .footer { flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <header class="masthead">
+            <div class="masthead-brand">FocusFeed</div>
+            <div class="masthead-meta">vol. iii · privacy</div>
+        </header>
+
+        <div class="eyebrow">A note on data</div>
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last updated — <em>April 19, 2026</em></p>
+
+        <div class="highlight">
+            <strong>The short of it</strong>
+            Everything stays on your device. Video metadata is sent to our hosted
+            AI classifier only to decide whether something should be blocked —
+            and nothing else is shared, sold, or stored on any server.
+        </div>
+
+        <h2>Overview</h2>
+        <p>
+            FocusFeed (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is a Chrome extension
+            built to quiet the noisier corners of YouTube — by your own request. This
+            document explains, plainly, what information the extension handles.
+        </p>
+
+        <h2>What we collect</h2>
+
+        <h3>Data you provide</h3>
+        <ul>
+            <li><strong>Keywords</strong> — the words you'd rather not see, stored locally on your device.</li>
+            <li><strong>Settings</strong> — filter toggles, Shorts preference, streak start date. All local.</li>
+        </ul>
+
+        <h3>Data the extension observes</h3>
+        <ul>
+            <li><strong>Video metadata</strong> — titles, descriptions, and channel names on pages you visit.</li>
+            <li><strong>Search queries</strong> — only when they trigger a keyword match, for classification.</li>
+            <li><strong>Usage signals</strong> — blocked-today count, streak length. Kept locally only.</li>
+        </ul>
+
+        <h3>Data we never touch</h3>
+        <ul>
+            <li>Your name, email, address, or account details.</li>
+            <li>Your browsing outside YouTube.</li>
+            <li>Your YouTube login, subscriptions, or watch history.</li>
+            <li>Anything from any other website.</li>
+        </ul>
+
+        <h2>How it's used</h2>
+
+        <h3>Content filtering</h3>
+        <ul>
+            <li>Match page titles, descriptions, and channel names against your keywords.</li>
+            <li>Hide or redirect videos that match.</li>
+        </ul>
+
+        <h3>AI classification</h3>
+        <ul>
+            <li>Video metadata is sent to our hosted classifier (on Cloudflare Workers).</li>
+            <li>No personal or identifying data is attached — only the text being classified.</li>
+            <li>The classifier caches responses briefly to avoid repeated lookups for the same video.</li>
+        </ul>
+
+        <h3>Local bookkeeping</h3>
+        <ul>
+            <li>Filter preferences persist across sessions via Chrome's sync storage.</li>
+            <li>Streak and daily counts persist via Chrome's local storage.</li>
+        </ul>
+
+        <h2>Where it lives</h2>
+
+        <h3>On your device</h3>
+        <ul>
+            <li>Every user-facing setting — keywords, toggles, streaks — lives in Chrome's own storage.</li>
+            <li>Nothing is transmitted to FocusFeed servers. We do not operate a user database.</li>
+            <li>Clearing the extension erases everything we'd have kept.</li>
+        </ul>
+
+        <h3>Third parties</h3>
+        <ul>
+            <li><strong>Cloudflare Workers</strong> — hosts the classification endpoint. Only metadata passes through.</li>
+            <li><strong>OpenAI</strong> — the upstream model used by the classifier. Metadata is forwarded and processed per OpenAI's own retention policy.</li>
+            <li>No advertising, analytics, or tracking services are used.</li>
+        </ul>
+
+        <h3>In transit</h3>
+        <ul>
+            <li>All network calls use HTTPS.</li>
+            <li>The extension itself is sandboxed under Chrome's security model.</li>
+        </ul>
+
+        <h2>Sharing</h2>
+        <p>We don't sell, rent, or trade data. The only parties that see any information at all are:</p>
+        <ol>
+            <li>Our classifier — metadata, for the span of a classification call.</li>
+            <li>Its upstream AI provider — same metadata, per their retention policy.</li>
+            <li>A legal authority — only if a binding legal process required it, which has never occurred.</li>
+        </ol>
+
+        <h2>Your controls</h2>
+        <ul>
+            <li>Inspect or clear all stored data via Chrome's extension manager.</li>
+            <li>Remove keywords or change filters anytime from the popup.</li>
+            <li>Uninstall to erase every local trace. There is nothing to request deletion of elsewhere.</li>
+        </ul>
+
+        <h2>Children</h2>
+        <p>
+            FocusFeed is not directed at children under 13. We don't knowingly collect
+            anything from a child under 13. If you believe that happened, please reach
+            out using the contact below.
+        </p>
+
+        <h2>International use</h2>
+        <p>
+            Processing happens locally on your machine and through the classifier's
+            edge network. Using the extension means you consent to that flow.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+            If this policy changes, we'll bump the &ldquo;Last updated&rdquo; line and
+            post the new version to the GitHub repository. Significant changes will
+            appear in the extension's update notes.
+        </p>
+
+        <div class="contact-info">
+            <h2>How to reach us</h2>
+            <p>For questions about this policy or the data flow:</p>
+            <ul>
+                <li><strong>GitHub</strong> — <a href="https://github.com/akashks1998/focusfeed">github.com/akashks1998/focusfeed</a></li>
+                <li><strong>Email</strong> — <a href="mailto:akashkumarsingh214@gmail.com">akashkumarsingh214@gmail.com</a></li>
+                <li><strong>Issues</strong> — open one on the repository if something looks off.</li>
+            </ul>
+        </div>
+
+        <h2>Technical notes</h2>
+
+        <h3>Chrome permissions</h3>
+        <ul>
+            <li><strong>storage</strong> — for local preferences and streak state.</li>
+            <li><strong>tabs</strong> — to redirect blocked videos to the internal block page.</li>
+            <li><strong>alarms</strong> — for periodic break-reminder nudges.</li>
+            <li><strong>Host — youtube.com</strong> — so the content script can read page metadata and filter it.</li>
+        </ul>
+
+        <h3>Retention</h3>
+        <ul>
+            <li><strong>Local data</strong> — until you clear it or uninstall.</li>
+            <li><strong>Classifier requests</strong> — held briefly in-memory per the provider's own policy, then discarded.</li>
+            <li><strong>Server logs</strong> — none, on our side.</li>
+        </ul>
+
+        <h2>Compliance</h2>
+        <p>This policy aims to comply with:</p>
+        <ul>
+            <li>The Chrome Web Store Developer Program Policies.</li>
+            <li>GDPR and CCPA principles for data minimization and user control.</li>
+            <li>COPPA, by not targeting children under 13.</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>In short</strong>
+            By installing FocusFeed, you accept that the extension reads YouTube
+            page metadata to decide what to hide — and that nothing else leaves
+            your machine.
+        </div>
+
+        <a href="https://github.com/akashks1998/focusfeed" class="back-link">
+            <span>Back to the repository</span>
+            <span>→</span>
+        </a>
+
+        <footer class="footer">
+            <div>FocusFeed · privacy policy</div>
+            <em>— the quiet hour, by request</em>
+        </footer>
+
+    </div>
+</body>
+</html>
